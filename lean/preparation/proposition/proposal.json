@@ -1,0 +1,101 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n \\ge 1$, the friendship graph $F_n$ is formed by gluing $n$ triangles at a single common vertex, with all other vertices distinct.",
+      "id": "friendship-index",
+      "lean_fragment": "∀ (n : ℕ), 1 ≤ n → ∀ (z : ℂ),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite simple graph $G$, its domination polynomial is $D(G,x)=\\sum_S x^{|S|}$, where $S$ ranges over vertex subsets such that each vertex is in $S$ or adjacent to a vertex in $S$.",
+      "id": "dominating-set-polynomial",
+      "lean_fragment": "(2 * z + z ^ 2) ^ n + z * (1 + z) ^ (2 * n) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By Theorem 2.2,\n$$\nD(F_n,x)=(2x+x^2)^n+x(1+x)^{2n}.\n$$",
+      "id": "friendship-evaluation",
+      "lean_fragment": "(2 * z + z ^ 2) ^ n + z * (1 + z) ^ (2 * n) = 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every natural number $n \\ge 1$ and every $z \\in \\mathbb{C}$ with $D(F_n,z)=0$,",
+      "id": "complex-root-hypothesis",
+      "lean_fragment": "∀ (z : ℂ),\n    (2 * z + z ^ 2) ^ n + z * (1 + z) ^ (2 * n) = 0 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n|z| \\le 1+\\sqrt{\\frac{n}{\\log 2}}.\n$$\nHere $\\log$ denotes the natural logarithm.",
+      "id": "non-strict-modulus-bound",
+      "lean_fragment": "‖z‖ ≤ 1 + Real.sqrt ((n : ℝ) / Real.log 2)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-44963f998fc7c89f74f418e8f8e71cabc6404e99",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition uses the exact evaluation of the friendship domination polynomial to state Rather’s upper bound for every natural index at least one and every complex zero.",
+      "credit": "S. Alikhani, J. I. Brown and S. Jahari posed Question 3.2 and supplied the polynomial formula cited in Theorem 2.2. Bilal Ahmad Rather proved the recorded bound in Corollary 4.2 of arXiv:2604.08998v2.",
+      "motivation": "A radius bound answers Alikhani, Brown and Jahari’s Question 3.2 by placing every complex domination root of each friendship graph in a disk.",
+      "statement": "Alikhani, Brown and Jahari asked for a good upper bound on the modulus of the domination roots of the friendship graph $F_n$. Rather’s Corollary 4.2 gives the following bound. For every natural number $n \\ge 1$ and every $z \\in \\mathbb{C}$ with $D(F_n,z)=0$,\n$$\n|z| \\le 1+\\sqrt{\\frac{n}{\\log 2}}.\n$$\nHere $\\log$ denotes the natural logarithm.",
+      "title": "An upper bound on the modulus of friendship-graph domination roots (Alikhani–Brown–Jahari, Question 3.2)"
+    },
+    "zh": {
+      "contribution": "冻结命题把友谊图支配多项式的精确求值代入根条件，并写出 Rather 对每个正整数指标及其每个复根成立的模上界。",
+      "credit": "S. Alikhani、J. I. Brown 与 S. Jahari 提出问题 3.2，并给出 Rather 定理 2.2 所引的多项式公式。Bilal Ahmad Rather 在 arXiv:2604.08998v2 推论 4.2 证明了所录上界。",
+      "motivation": "Alikhani、Brown 与 Jahari 的问题 3.2 要求给出友谊图支配根模的有效上界。该上界给出一个包含每个友谊图全部复支配根的圆盘。",
+      "statement": "Alikhani、Brown 和 Jahari 提问，友谊图 $F_n$ 的支配根的模有什么好的上界？Rather 的推论 4.2 给出了以下上界。对每个自然数 $n \\ge 1$ 和每个满足 $D(F_n,z)=0$ 的复数 $z \\in \\mathbb{C}$，有\n$$\n|z| \\le 1+\\sqrt{\\frac{n}{\\log 2}}.\n$$\n这里 $\\log$ 表示自然对数。",
+      "title": "友谊图支配根的模上界（Alikhani–Brown–Jahari 问题 3.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-065347-832C-FriendshipGraphDominationRootModulusBound",
+  "review_scope": {
+    "boundary_cases": "The family includes n = 1 and the root z = 0. Corollary 4.2 covers |z| ≤ 2 directly and uses Theorem 4.1 for |z| > 2.",
+    "correspondence": {
+      "conclusion": "The inequality bounds the complex norm of z by one plus the real square root of the natural index cast to a real number and divided by the natural logarithm of two.",
+      "correspondence": "Theorem 2.2 equates D(F_n,z) to the Lean root expression. Thus the complex root predicate and the non-strict upper bound express the same implication as Corollary 4.2.",
+      "definitions": "Section 1 defines ordinary domination and the polynomial. Section 2 defines F_n as n triangles joined at one common vertex and Theorem 2.2 evaluates its domination polynomial.",
+      "hypotheses": "The index n is a natural number at least one. The variable z is complex and the root condition is the vanishing of the exact polynomial evaluation.",
+      "reviewer": "site-review-QfUjvYcvxdDas1d5OpZ2EPG1-kPjRqN4vLJtdPjrNiA",
+      "scope": "The result covers all allowed friendship graphs and all their complex domination roots. The asymptotic optimality question in Section 7 and the book-graph conjecture have separate scopes.",
+      "source_statement": "The registered proposition is Rather’s Corollary 4.2 on page 9 of arXiv:2604.08998v2. Page 4, Open Problem 2.6(ii), quotes the modulus question as Question 3.2 of Alikhani, Brown and Jahari."
+    },
+    "dependencies": "The target imports Mathlib for natural and complex arithmetic, complex norm and real functions. The mathematical correspondence uses Theorem 2.2 and Corollary 4.2, whose written proof invokes Theorem 4.1.",
+    "domains": "The index is a natural number with 1 ≤ n, the root variable is complex, and the modulus and the comparison are real.",
+    "nonvacuity": "For every n ≥ 1 both terms in the root expression vanish at z = 0. The triangle at n = 1 also has the complex roots −3/2 ± i√3/2.",
+    "preparer": "site-publication-44963f998fc7c89f74f418e8f8e71cabc6404e99",
+    "reviewer": "site-review-QfUjvYcvxdDas1d5OpZ2EPG1-kPjRqN4vLJtdPjrNiA",
+    "source_sha256": "2f55c42ad83aee06761dfc61ba07f8c3aa2c2be08fda8c217602489f7a89930c",
+    "target_digest": "945bc495f0aad183c8c091f084b3c31a555882307e8d77ecff6bbf643570f099"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "S. Alikhani",
+      "J. I. Brown",
+      "S. Jahari"
+    ],
+    "locator": "Alikhani–Brown–Jahari, Question 3.2, as restated in Rather, arXiv:2604.08998v2, §2, Open Problem 2.6(ii), printed and PDF p. 4. The registered bound is §4, Corollary 4.2, p. 9. 原提问见上述预印本第 2 节第 4 页开放问题 2.6(ii) 的重述。登记的上界见第 4 节第 9 页推论 4.2。",
+    "path": "README.md",
+    "prior_credit": "Alikhani, Brown and Jahari posed Question 3.2. Rather proves the bound in Corollary 4.2. For $|z| \\le 2$, it follows from $n \\ge 1$ and $\\log 2 < 1$. For $|z|>2$, Theorem 4.1 gives $(|z|-1)^2\\log |z| \\le n$ and $\\log |z|\\ge\\log 2$ gives the stated bound. The Lean target uses the polynomial formula credited to Alikhani, Brown and Jahari in Theorem 2.2. Alikhani、Brown 和 Jahari 提出问题 3.2。Rather 在推论 4.2 中证明了所录上界。当 $|z|\\le 2$ 时，上界由 $n\\ge 1$ 和 $\\log 2<1$ 得到。当 $|z|>2$ 时，定理 4.1 给出 $(|z|-1)^2\\log |z|\\le n$，再由 $\\log |z|\\ge\\log 2$ 得到所述上界。Lean 目标采用定理 2.2 中归功于 Alikhani、Brown 和 Jahari 的支配多项式公式。",
+    "revision": "44963f998fc7c89f74f418e8f8e71cabc6404e99",
+    "sha256": "2f55c42ad83aee06761dfc61ba07f8c3aa2c2be08fda8c217602489f7a89930c"
+  },
+  "source_digest": "2f55c42ad83aee06761dfc61ba07f8c3aa2c2be08fda8c217602489f7a89930c",
+  "sources": {
+    "README.md": {
+      "sha256": "2f55c42ad83aee06761dfc61ba07f8c3aa2c2be08fda8c217602489f7a89930c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Rather's Corollary 4.2. The root hypothesis uses the evaluation formula\nfor the domination polynomial of the friendship graph from Theorem 2.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ), 1 ≤ n → ∀ (z : ℂ),\n    (2 * z + z ^ 2) ^ n + z * (1 + z) ^ (2 * n) = 0 →\n      ‖z‖ ≤ 1 + Real.sqrt ((n : ℝ) / Real.log 2)\n",
+    "state": "preparing",
+    "target_digest": "945bc495f0aad183c8c091f084b3c31a555882307e8d77ecff6bbf643570f099"
+  },
+  "target_id": "proposition"
+}
