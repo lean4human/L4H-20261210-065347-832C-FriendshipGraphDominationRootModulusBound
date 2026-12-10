@@ -24,6 +24,30 @@
           "value": "该上界给出一个包含 $D(F_n,x)$ 全部复根的圆盘，其半径至多按 $\\sqrt{n}$ 的量级增长。"
         }
       },
+      "review": {
+        "boundary_cases": "The family includes n = 1 and the root z = 0. Corollary 4.2 covers |z| ≤ 2 directly and uses Theorem 4.1 for |z| > 2.",
+        "correspondence": {
+          "conclusion": "The inequality bounds the complex norm of z by one plus the real square root of the natural index cast to a real number and divided by the natural logarithm of two.",
+          "correspondence": "Theorem 2.2 equates D(F_n,z) to the Lean root expression. Thus the complex root predicate and the non-strict upper bound express the same implication as Corollary 4.2.",
+          "definitions": "Section 1 defines ordinary domination and the polynomial. Section 2 defines F_n as n triangles joined at one common vertex and Theorem 2.2 evaluates its domination polynomial.",
+          "hypotheses": "The index n is a natural number at least one. The variable z is complex and the root condition is the vanishing of the exact polynomial evaluation.",
+          "reviewer": "site-review-QfUjvYcvxdDas1d5OpZ2EPG1-kPjRqN4vLJtdPjrNiA",
+          "scope": "The result covers all allowed friendship graphs and all their complex domination roots. The asymptotic optimality question in Section 7 and the book-graph conjecture have separate scopes.",
+          "source_statement": "The registered proposition is Rather’s Corollary 4.2 on page 9 of arXiv:2604.08998v2. Page 4, Open Problem 2.6(ii), quotes the modulus question as Question 3.2 of Alikhani, Brown and Jahari."
+        },
+        "dependencies": "The target imports Mathlib for natural and complex arithmetic, complex norm and real functions. The mathematical correspondence uses Theorem 2.2 and Corollary 4.2, whose written proof invokes Theorem 4.1.",
+        "domains": "The index is a natural number with 1 ≤ n, the root variable is complex, and the modulus and the comparison are real.",
+        "evidence": {
+          "audit_sha256": "be0ebed0a788f3a103b95e8d8dfa3ff9d7f4ec187f64a56abb3f5a8e4a942432",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e8ab941cbbbd296a11a05db092f75cf93c99c421c90e0d2af37b10194737138"
+        },
+        "nonvacuity": "For every n ≥ 1 both terms in the root expression vanish at z = 0. The triangle at n = 1 also has the complex roots −3/2 ± i√3/2.",
+        "preparer": "site-publication-44963f998fc7c89f74f418e8f8e71cabc6404e99",
+        "reviewer": "site-review-QfUjvYcvxdDas1d5OpZ2EPG1-kPjRqN4vLJtdPjrNiA",
+        "source_sha256": "2f55c42ad83aee06761dfc61ba07f8c3aa2c2be08fda8c217602489f7a89930c",
+        "target_digest": "945bc495f0aad183c8c091f084b3c31a555882307e8d77ecff6bbf643570f099"
+      },
       "source": {
         "authors": [
           "S. Alikhani",
@@ -36,7 +60,7 @@
         "revision": "44963f998fc7c89f74f418e8f8e71cabc6404e99",
         "sha256": "2f55c42ad83aee06761dfc61ba07f8c3aa2c2be08fda8c217602489f7a89930c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "945bc495f0aad183c8c091f084b3c31a555882307e8d77ecff6bbf643570f099"
     }
   }
