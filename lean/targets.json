@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-065347-832C-FriendshipGraphDominationRootModulusBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Alikhani, Brown and Jahari asked for a good upper bound on the modulus of the domination roots of the friendship graph $F_n$. Rather’s Corollary 4.2 gives the following bound. For every natural number $n \\ge 1$ and every $z \\in \\mathbb{C}$ with $D(F_n,z)=0$,\n$$\n|z| \\le 1+\\sqrt{\\frac{n}{\\log 2}}.\n$$\nHere $\\log$ denotes the natural logarithm.",
+          "title": "An upper bound on the modulus of friendship-graph domination roots (Alikhani–Brown–Jahari, Question 3.2)",
+          "value": "The bound gives a disk containing all complex zeros of $D(F_n,x)$, with radius growing at most on the order of $\\sqrt{n}$."
+        },
+        "zh": {
+          "statement": "Alikhani、Brown 和 Jahari 提问，友谊图 $F_n$ 的支配根的模有什么好的上界？Rather 的推论 4.2 给出了以下上界。对每个自然数 $n \\ge 1$ 和每个满足 $D(F_n,z)=0$ 的复数 $z \\in \\mathbb{C}$，有\n$$\n|z| \\le 1+\\sqrt{\\frac{n}{\\log 2}}.\n$$\n这里 $\\log$ 表示自然对数。",
+          "title": "友谊图支配根的模上界（Alikhani–Brown–Jahari 问题 3.2）",
+          "value": "该上界给出一个包含 $D(F_n,x)$ 全部复根的圆盘，其半径至多按 $\\sqrt{n}$ 的量级增长。"
+        }
+      },
+      "source": {
+        "authors": [
+          "S. Alikhani",
+          "J. I. Brown",
+          "S. Jahari"
+        ],
+        "locator": "Alikhani–Brown–Jahari, Question 3.2, as restated in Rather, arXiv:2604.08998v2, §2, Open Problem 2.6(ii), printed and PDF p. 4. The registered bound is §4, Corollary 4.2, p. 9. 原提问见上述预印本第 2 节第 4 页开放问题 2.6(ii) 的重述。登记的上界见第 4 节第 9 页推论 4.2。",
+        "path": "README.md",
+        "prior_credit": "Alikhani, Brown and Jahari posed Question 3.2. Rather proves the bound in Corollary 4.2. For $|z| \\le 2$, it follows from $n \\ge 1$ and $\\log 2 < 1$. For $|z|>2$, Theorem 4.1 gives $(|z|-1)^2\\log |z| \\le n$ and $\\log |z|\\ge\\log 2$ gives the stated bound. The Lean target uses the polynomial formula credited to Alikhani, Brown and Jahari in Theorem 2.2. Alikhani、Brown 和 Jahari 提出问题 3.2。Rather 在推论 4.2 中证明了所录上界。当 $|z|\\le 2$ 时，上界由 $n\\ge 1$ 和 $\\log 2<1$ 得到。当 $|z|>2$ 时，定理 4.1 给出 $(|z|-1)^2\\log |z|\\le n$，再由 $\\log |z|\\ge\\log 2$ 得到所述上界。Lean 目标采用定理 2.2 中归功于 Alikhani、Brown 和 Jahari 的支配多项式公式。",
+        "revision": "44963f998fc7c89f74f418e8f8e71cabc6404e99",
+        "sha256": "2f55c42ad83aee06761dfc61ba07f8c3aa2c2be08fda8c217602489f7a89930c"
+      },
+      "state": "preparing",
+      "target_digest": "945bc495f0aad183c8c091f084b3c31a555882307e8d77ecff6bbf643570f099"
+    }
+  }
 }
