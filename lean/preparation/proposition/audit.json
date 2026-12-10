@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The index one gives the triangle K3, and index zero lies outside the family specified in Section 2.",
+      "clause": "friendship-index",
+      "conclusion": "This clause fixes the graphs whose domination roots are subject to the final modulus upper bound.",
+      "definitions": "The family F_n consists of n triangles sharing precisely the hub, or equivalently the join of a single vertex with n disjoint edges.",
+      "dependencies": "The index and its lower bound use the natural-number type and order supplied by Mathlib.",
+      "hypotheses": "The premise 1 ≤ n matches the family domain in Section 2 and is the sole restriction on the index.",
+      "nonvacuity": "Taking n = 1 gives an actual friendship graph, and its domination polynomial has the root zero.",
+      "quantifiers": "The target quantifies over every natural number n satisfying 1 ≤ n and then over every complex z.",
+      "scope_and_credit": "Rather defines the friendship family in Section 2 on page 3. The original modulus question is attributed there to reference [7] on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a friendship graph with n ≥ 1 the full vertex set contributes the highest-degree term, and the empty set contributes no constant term.",
+      "clause": "dominating-set-polynomial",
+      "conclusion": "Grouping the subset sum by cardinality gives Rather’s Section 1 formula. Theorem 2.2 evaluates that polynomial in the root premise.",
+      "definitions": "A subset dominates when every vertex belongs to it or has a neighbor in it. Each such subset contributes one monomial with exponent its cardinality.",
+      "dependencies": "Rather’s Section 1 supplies the counting definition and Theorem 2.2 supplies the exact scalar evaluation used by the target.",
+      "hypotheses": "The general polynomial is defined for finite simple graphs and is specialized in the target to the specified friendship family.",
+      "nonvacuity": "For each allowed n the full vertex set is dominating, so the enumerated collection contains an actual subset.",
+      "quantifiers": "The source definition sums over all dominating vertex subsets of the finite simple graph being evaluated.",
+      "scope_and_credit": "The counted object is ordinary vertex domination in Rather’s Section 1. The friendship evaluation is credited to Alikhani, Brown and Jahari.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 the two summands give 3z + 3z² + z³, the domination polynomial of the triangle.",
+      "clause": "friendship-evaluation",
+      "conclusion": "At x = z the identity identifies the exact left hand side of the Lean equation with D(F_n,z).",
+      "definitions": "The two summands have exponents n and 2n on the indicated parenthesized bases. The factor z multiplies the second power alone.",
+      "dependencies": "The evaluation uses the identity on page 4, with complex addition, multiplication and natural powers supplied by Mathlib.",
+      "hypotheses": "The family definition ensures the identity applies for each index allowed by the Lean binder and its premise.",
+      "nonvacuity": "For any allowed n the closed formula evaluates to zero at z = 0, so there is an input satisfying the root premise.",
+      "quantifiers": "Theorem 2.2 gives the polynomial identity at every index n ≥ 1, and the target specializes it at the universally quantified complex argument z.",
+      "scope_and_credit": "Theorem 2.2 cites [7] for this polynomial identity. It is the bridge used to express Rather’s later bound as a scalar statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The root premise covers z = 0 and real or nonreal roots. The value at z = −1 is (−1)^n and hence is nonzero.",
+      "clause": "complex-root-hypothesis",
+      "conclusion": "Every eligible zero becomes an input to the same modulus bound, irrespective of its multiplicity.",
+      "definitions": "A domination root is any complex zero of the ordinary domination polynomial, whose exact value is given by Theorem 2.2.",
+      "dependencies": "The root premise uses the Section 2 polynomial identity and Mathlib’s complex field operations.",
+      "hypotheses": "The requirement D(F_n,z) = 0 is represented by equality of the complex evaluation to zero.",
+      "nonvacuity": "Zero is a root for each allowed n. At n = 1 the roots −3/2 ± i√3/2 show that the complex domain also includes nonreal roots.",
+      "quantifiers": "For each eligible n the binder ranges over all z of complex type, and the ensuing implication treats every z satisfying the equation.",
+      "scope_and_credit": "The range over all complex roots is the scope of Rather’s Corollary 4.2 on page 9, answering Question 3.2 of [7].",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For |z| ≤ 2 the bound follows from 0 < log 2 < 1 and n ≥ 1. For |z| > 2 the proof uses monotonicity of the logarithm and takes a square root.",
+      "clause": "non-strict-modulus-bound",
+      "conclusion": "The target states the upper bound |z| ≤ 1 + √(n/log 2) with a non-strict comparison and real division inside the square root.",
+      "definitions": "The complex norm is the root modulus. The upper bound adds one to the real square root of n divided by the natural logarithm of two.",
+      "dependencies": "Corollary 4.2 uses Theorem 4.1 for large moduli. In Lean the expression uses Mathlib’s norm, real cast, real logarithm and real square root.",
+      "hypotheses": "The final bound needs n ≥ 1 and the root equation. The condition |z| > 1 belongs to the intermediate Theorem 4.1.",
+      "nonvacuity": "The statement applies to the root z = 0 for each n, and also to the nonreal roots of the triangle at n = 1.",
+      "quantifiers": "For every allowed natural index and each of its complex domination roots, the same non-strict inequality holds.",
+      "scope_and_credit": "Bilal Ahmad Rather proves the explicit upper bound in Corollary 4.2. The asymptotic optimality question appears separately in Section 7, page 16.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e8ab941cbbbd296a11a05db092f75cf93c99c421c90e0d2af37b10194737138",
+  "repository": "lean4human/L4H-20261210-065347-832C-FriendshipGraphDominationRootModulusBound",
+  "reviewer_operation": "site-review-QfUjvYcvxdDas1d5OpZ2EPG1-kPjRqN4vLJtdPjrNiA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the family construction, ordinary domination, the exact polynomial evaluation, the index lower bound, the complex zero premise and the non-strict modulus bound. The five clauses account for each part of this assertion in Target.lean using the definitions on pages 1 and 3, Theorem 2.2 on page 4 and Corollary 4.2 on page 9 of Rather v2. For |z| > 1, the first rearranged display in the proof of Theorem 4.1 has a misplaced factor of z. Dividing its preceding polynomial equation by (1+z)^(2n) gives z = −(z(z+2)/(1+z)^2)^n, the identity used in the next step and Figure 4. Corollary 4.2 handles |z| ≤ 2 using 0 < log 2 < 1 and applies the logarithmic estimate for |z| > 2. The recorded theorem gives an explicit upper bound, with asymptotic optimality posed separately on page 16.",
+  "source_digest": "2f55c42ad83aee06761dfc61ba07f8c3aa2c2be08fda8c217602489f7a89930c",
+  "target_id": "proposition"
+}
